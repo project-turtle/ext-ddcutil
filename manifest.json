@@ -1,0 +1,16 @@
+{
+  "id": "org.turtleos.monitor-brightness",
+  "name": "Monitor Brightness",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "A brightness slider for external monitors, using DDC/CI through ddcutil.",
+  "author": "Turtle Shell",
+  "license": "GPL-2.0-or-later",
+  "homepage": "https://github.com/project-turtle/ext-ddcutil",
+  "repository": "project-turtle/ext-ddcutil",
+  "entry": "extension.js",
+  "icon": "icons/display-brightness-symbolic.svg",
+  "categories": [
+    "sound-display"
+  ]
+}

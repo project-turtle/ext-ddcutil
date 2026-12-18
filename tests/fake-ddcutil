@@ -1,0 +1,26 @@
+#!/bin/sh
+# A stand-in for ddcutil, for tests: monitors that answer from files in
+# $FAKE_DDCUTIL_DIR. detect prints $FAKE_DDCUTIL_DIR/detect; bus-<n> holds a
+# monitor's brightness (of 100). Every call is logged to
+# $FAKE_DDCUTIL_DIR/log; setvcp takes $FAKE_DDCUTIL_DELAY seconds (0.2).
+dir=${FAKE_DDCUTIL_DIR:?}
+echo "$*" >> "$dir/log"
+bus=
+prev=
+for a in "$@"; do
+    [ "$prev" = --bus ] && bus=$a
+    prev=$a
+done
+case $1 in
+detect)
+    cat "$dir/detect" ;;
+getvcp)
+    [ -f "$dir/bus-$bus" ] || { echo "Display not found" >&2; exit 1; }
+    echo "VCP 10 C $(cat "$dir/bus-$bus") 100" ;;
+setvcp)
+    [ -f "$dir/bus-$bus" ] || { echo "Display not found" >&2; exit 1; }
+    sleep "${FAKE_DDCUTIL_DELAY:-0.2}"
+    echo "$3" > "$dir/bus-$bus" ;;
+*)
+    echo "fake-ddcutil: $1?" >&2; exit 1 ;;
+esac
